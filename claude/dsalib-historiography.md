@@ -23,3 +23,20 @@ Jeremy decided, on the card and in the README of the first commit (220d8f3, 24 D
 **What it adds up to:** DSALIB begins as a README and one card. Its constraints — layouts fixed for asm, headers where possible — are set before any code.
 
 **Sources:** DSALIB 220d8f3 (README.md); Trello card https://trello.com/c/3u9F20M8; Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-ACTORLIB/` (24 Dec 2026), where the board and this folder were set up.
+
+---
+
+## 2. Scaffold and shared conventions (24–25 Dec 2026)
+
+### 2.1 The problem as it appeared
+DSALIB had a README and a card but nothing to build with, and there was no written recipe for a RETROLIB repo: the pattern lived only in the seven existing repos. Jeremy: "do we have an md file that tells how to set up a new repo as per the big 8?" — there wasn't one.
+
+### 2.2 What was done, and by whom
+- **Scaffold (Claude, at Jeremy's request, 24 Dec):** banner, README template, CMake with `MAKE_LIB` as an `option()`, version files, `main.c`, laid out like MOUSELIB. Jeremy asked for the `@author` headers and "an optimal cmakelists".
+- **The setup guide (Claude, at Jeremy's request):** `claude/retrolib-new-repo.md`, written from DSALIB and tested by regenerating DSALIB byte for byte. DSALIB is therefore the reference repo: the guide describes it.
+- **The audit (Jeremy asked for it; Claude ran it):** all eight repos brought to the guide; `retrolib-audit.sh`, `transfer.sh` and `vendor.sh` written. Jeremy's decisions: ignore the generated Makefile, one `.gitignore`, the unified description (which replaced the README's first line here), fix all warnings.
+- **The C style guide (25 Dec):** Claude drafted `retrolib-c-style.md` from Jeremy's code. Jeremy decided `if (` with a space and `f()` for empty parameter lists, asked for legacy names and guards to be fixed, and signed it off. DSALIB's code was written to it from the start.
+
+**What it adds up to:** DSALIB begins as the cleanest member of the family: the setup guide is written from it and the style guide applies to it before its first line of real code. The ring buffer is the first test of both.
+
+**Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-ACTORLIB/` (24–25 Dec 2026); DSALIB 648cdf0, b42a7c6; `claude/retrolib-new-repo.md`, `claude/retrolib-c-style.md`.
