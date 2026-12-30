@@ -8,9 +8,9 @@
  *  + values
  *  + size
  *  + capacity
- * dsa_dynamic_array_append works on any such struct, whatever the element type
+ * dsa_dynamic_array_append, _for_each, _free and _free_pointees work on any such struct, whatever the element type
  * @note start an array zeroed, = {0}: realloc of NULL allocates the first block
- * @warn the caller frees values when done
+ * @warn the caller frees the array when done, with dsa_dynamic_array_free or _free_pointees
  */
 #ifndef DSA_DYNAMIC_ARRAY_H
 #define DSA_DYNAMIC_ARRAY_H
@@ -57,5 +57,42 @@ typedef struct {
     }                                       \
     (arr).values[(arr).size++] = val;       \
 } while (0)
+
+/**
+ * free the storage of arr, a struct, @note not a pointer to one
+ * leaves arr zeroed, as {0}, so it can be appended to again
+ * @note safe on an array never appended to, or already freed
+ * @warn arr is evaluated more than once, so it must have no side effects
+ * @warn an array of pointers: frees the array, not what its elements point to, see dsa_dynamic_array_free_pointees
+ */
+#define dsa_dynamic_array_free(arr) do {    \
+    free((arr).values);                     \
+    (arr).values = NULL;                    \
+    (arr).size = (arr).capacity = 0;        \
+} while (0)
+
+/**
+ * call free_pointee on each element of arr, last to first, then free arr, a struct, @note not a pointer to one
+ * free_pointee is any function or macro that takes one element: free, or your own thing_free
+ * @warn arr is evaluated more than once, so it must have no side effects
+ * @warn every element must be safe to free, and in the array only once
+ */
+#define dsa_dynamic_array_free_pointees(arr, free_pointee) do { \
+    while ((arr).size) {                                        \
+        --(arr).size;                                           \
+        free_pointee((arr).values[(arr).size]);                 \
+    }                                                           \
+    dsa_dynamic_array_free(arr);                                \
+} while (0)
+
+/**
+ * loop over arr, a struct, @note not a pointer to one, first to last
+ * it is declared as a type*, pointing at each element in turn: read or change it as *it
+ * followed by a statement or block, as for; break and continue work as usual
+ * @warn arr is evaluated more than once, so it must have no side effects
+ * @warn don't append to arr or free it in the loop: the elements may move
+ */
+#define dsa_dynamic_array_for_each(type, it, arr) \
+    for (type* it = (arr).values; it != (arr).values + (arr).size; ++it)
 
 #endif

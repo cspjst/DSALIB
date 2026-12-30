@@ -8,7 +8,7 @@
  *  + values
  *  + size
  *  + capacity
- * dsa_array_append works on any such struct, whatever the element type
+ * dsa_array_append and _for_each work on any such struct, whatever the element type
  * @note the caller supplies the storage: static char buf[16]; dsa_char_array_t a = {buf, 0, 16};
  */
 #ifndef DSA_ARRAY_H
@@ -45,5 +45,15 @@ typedef struct {
 #define dsa_array_append(arr, val)                                  \
     ((arr).size == (arr).capacity ? false :                         \
     ((arr).values[(arr).size++] = (val), true))
+
+/**
+ * loop over arr, a struct, @note not a pointer to one, first to last
+ * it is declared as a type*, pointing at each element in turn: read or change it as *it
+ * followed by a statement or block, as for; break and continue work as usual
+ * @warn arr is evaluated more than once, so it must have no side effects
+ * @note an element appended in the loop is visited too
+ */
+#define dsa_array_for_each(type, it, arr) \
+    for (type* it = (arr).values; it != (arr).values + (arr).size; ++it)
 
 #endif
