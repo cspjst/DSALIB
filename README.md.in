@@ -17,6 +17,15 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 >
 > How I work with Claude, and what it may do here: [claude/claude-agreement.md](claude/claude-agreement.md)
 
+## Collections
+
+| | `dsa_array.h` | `dsa_dynamic_array.h` | `dsa_ring.h` |
+|---|---|---|---|
+| Storage | caller's buffer, fixed | heap, doubles when full | caller's buffer, fixed, power of 2 |
+| Start with | `{buf, 0, 16}` | `{0}`, then free `values` | `{buf, 0, 0, 16}` |
+| Append | `dsa_array_append`, returns `bool` | `dsa_dynamic_array_append`, asserts if realloc fails | `dsa_ring_offer`, returns `bool`; read with `dsa_ring_peek` and `dsa_ring_poll` |
+| Types | `dsa_char_array_t` and so on | `dsa_dynamic_char_array_t` and so on | `dsa_char_ring_t`, and `dsa_isr_char_ring_t` to share with an interrupt handler |
+
 ## Dependencies
 
 None.
