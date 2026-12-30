@@ -1,0 +1,53 @@
+/**
+ * Growable arrays of int, char and pointers. Written by Claude.
+ */
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "demo_array.h"
+#include "../DSA/dsa_array.h"
+
+#define DEMO_SQUARES    1000
+
+static void squares() {
+    dsa_int_array_t a = {0};
+    size_t capacity = 0;
+    printf("%u squares:\n", DEMO_SQUARES);
+    for (unsigned i = 0; i < DEMO_SQUARES; ++i) {
+        dsa_array_append(a, (int)((i % 100) * (i % 100)));      // % 100 keeps the square in an int
+        if (a.capacity != capacity) {
+            capacity = a.capacity;
+            printf("  append %4u: capacity now %u\n", i + 1, (unsigned)capacity);
+        }
+    }
+    printf("  size %u, a[12] = %d, a[99] = %d\n", (unsigned)a.size, a.values[12], a.values[99]);
+    free(a.values);
+}
+
+static void text() {
+    dsa_char_array_t line = {0};
+    for (char c = 'a'; c <= 'z'; ++c) {
+        dsa_array_append(line, c);
+        if (c == 'm') dsa_array_append(line, '-');
+    }
+    dsa_array_append(line, '\0');
+    printf("text: %s\n", line.values);
+    free(line.values);
+}
+
+static void pointers() {
+    static char* names[] = { "CGALIB", "DOSLIB", "MOUSELIB", "DSALIB" };
+    dsa_void_ptr_array_t list = {0};
+    for (size_t i = 0; i < sizeof(names) / sizeof(names[0]); ++i) dsa_array_append(list, names[i]);
+    printf("pointers, last to first:");
+    while (list.size) printf(" %s", (char*)list.values[--list.size]);
+    printf("\n");
+    free(list.values);
+}
+
+void demo_array() {
+    printf("\n--- dsa_array ---\n");
+    squares();
+    text();
+    pointers();
+}
