@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 30 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed (1659788). Version 0.0.1; no release yet (nothing vendors DSALIB). Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
+**State:** three header-only collections, each with a demo, all committed and pushed (1659788). Version 0.1.0; no release yet (nothing vendors DSALIB). Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
 
 | Header | Storage | Interface |
 |---|---|---|
