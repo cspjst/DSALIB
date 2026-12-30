@@ -63,8 +63,8 @@ The ring buffer was next, with five questions open since 25 Dec: element type, c
 ### 3.4 The array splits in two
 Seeing the ring's static storage in the demo, Jeremy preferred it: "i prefer how ring static char tick_buf[8]; static dsa_isr_char_ring_t ticks = {tick_buf, 0, 0, 8}; change array to that style". Claude first replaced the heap array; Jeremy had meant to keep it, renamed. So `dsa_array.h` became the fixed array, whose append returns `bool`, and the heap version became `dsa_dynamic_array.h`.
 
-### 3.5 Left open
-`force`, from the card's checklist, is not written. Nothing has run on 86Box or a real XT.
+### 3.5 Dropped, and left open
+`force`, from the card's checklist, was never written, and Jeremy deprecated it at the end of the session: the ring is offer, peek and poll. Nothing has run on 86Box or a real XT.
 
 **What it adds up to:** DSALIB has a pattern for its collections: any struct with the right fields, storage from the caller, and expression macros returning `bool`. The heap is the named exception, "dynamic".
 

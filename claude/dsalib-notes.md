@@ -13,7 +13,6 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 | `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_offer`, `_peek`, `_poll`, `bool` |
 
 **Not done:**
-- `force`, on the ring card's checklist, was not asked for in the session and isn't written. Its meaning (overwrite the oldest when full) is Claude's reading, unconfirmed.
 - The audit reports "has a demo but no ## Gallery in README.md.in".
 - Nothing has been run on 86Box or the XT.
 
@@ -23,6 +22,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 - Macros take the struct, not a pointer (`*p` works), and are expressions returning `bool`. The struct argument is evaluated more than once.
 - Ring: `head` and `tail` run free and are masked on use, so no slot is wasted. `dsa_isr_char_ring_t` has volatile elements and indexes, for one side offering and the other polling without CLI.
 - Comments: fields as a `+` list in the file block, `@note` and `@warn` tags, a `/** */` block above each macro, none on the struct fields.
+- `force`, from the ring card's checklist, is deprecated (Jeremy, 30 Dec): the ring is offer, peek and poll.
 - Struct offsets and `#pragma pack` were raised for `dsa_array.h` and Jeremy ruled them not relevant.
 
 **How to work here:**
