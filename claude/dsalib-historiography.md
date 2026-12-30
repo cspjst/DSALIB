@@ -40,3 +40,32 @@ DSALIB had a README and a card but nothing to build with, and there was no writt
 **What it adds up to:** DSALIB begins as the cleanest member of the family: the setup guide is written from it and the style guide applies to it before its first line of real code. The ring buffer is the first test of both.
 
 **Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-ACTORLIB/` (24–25 Dec 2026); DSALIB 648cdf0, b42a7c6; `claude/retrolib-new-repo.md`, `claude/retrolib-c-style.md`.
+
+---
+
+## 3. The first collections: arrays and the ring (30 Dec 2026)
+
+### 3.1 The problem as it appeared
+The ring buffer was next, with five questions open since 25 Dec: element type, capacity, storage, full and empty, and interrupt use. Jeremy instead began with a growable array, `dsa_array.h`, and once it was done asked for the ring from it: "so you see how i do C collections show me dsa_ring offer peek poll same style". The array's shape settled the first question, and the others were settled in the draft.
+
+### 3.2 The array on the heap
+- **The design (Jeremy):** three plain structs (`char`, `int`, `void*`) with values, size and capacity, and one append macro for all of them, which doubles the capacity through `realloc`.
+- **Review (Claude):** a failed `realloc` lost the block and then wrote through NULL, and the byte count wraps in a 16-bit `size_t`. Jeremy chose an assert for the first and an `@warn` for the second. Offsets and struct packing: "not relevant".
+
+### 3.3 The ring
+- **Drafted by Claude at Jeremy's request**, in the array's style; Jeremy accepted it and set the comment style.
+- **Expressions, not `do while`,** so that offer, peek and poll can return `bool` as the card asks.
+- **Fixed capacity on the caller's storage:** a ring that grew would never be full, so offer could never return false.
+- **Free-running head and tail, masked on use:** no slot left empty and no count field. The price is a power of 2 capacity.
+- **Interrupts:** Jeremy asked for a volatile `isr_` example. With one side offering and the other polling, each writes only its own index. The disassembly shows the element copied first and the index then moved by a single `inc word ptr`, so no CLI is needed.
+- **What it showed (DOSBox-X):** with INT 1Ch offering a letter a tick to a ring of 8, ten were polled as they arrived; after a stall eight were waiting in order and three had been refused.
+
+### 3.4 The array splits in two
+Seeing the ring's static storage in the demo, Jeremy preferred it: "i prefer how ring static char tick_buf[8]; static dsa_isr_char_ring_t ticks = {tick_buf, 0, 0, 8}; change array to that style". Claude first replaced the heap array; Jeremy had meant to keep it, renamed. So `dsa_array.h` became the fixed array, whose append returns `bool`, and the heap version became `dsa_dynamic_array.h`.
+
+### 3.5 Left open
+`force`, from the card's checklist, is not written. Nothing has run on 86Box or a real XT.
+
+**What it adds up to:** DSALIB has a pattern for its collections: any struct with the right fields, storage from the caller, and expression macros returning `bool`. The heap is the named exception, "dynamic".
+
+**Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-DSALIB/` (30 Dec 2026); DSALIB 858fbdf, c13278e, 841819a, caf3376, 7feb7fc, 7074b1b, 1659788; Trello cards https://trello.com/c/3u9F20M8 and https://trello.com/c/RuP51SPW.

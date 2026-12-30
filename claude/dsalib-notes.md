@@ -2,29 +2,38 @@
 
 Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/claude-agreement.md` first.
 
-## Start here (handover, 25 Dec 2026)
+## Start here (handover, 30 Dec 2026)
 
-**State:** scaffolded, building, no data structures yet. All committed and pushed (b42a7c6). Version 0.0.0; no release yet (nothing vendors DSALIB).
+**State:** three header-only collections, each with a demo, all committed and pushed (1659788). Version 0.0.1; no release yet (nothing vendors DSALIB). Both Trello cards (ring buffer, growable array) are in Done, and the board has no other cards: Jeremy picks what is next.
 
-**Next: the ring buffer**, card https://trello.com/c/3u9F20M8 (DSALIB board, Todo, HIGH). Jeremy's spec, from the card:
-- `dsa_ring_t`, a queue after Java's: offer, peek, poll, each returning `bool`;
-- the card's checklist: `bool offer`, `bool poll`, `bool force` (force: offer that overwrites the oldest when full — Claude's reading, not yet confirmed);
-- fixed memory layout that asm can use directly, header-only where possible (README).
+| Header | Storage | Interface |
+|---|---|---|
+| `dsa_array.h` | caller's buffer, fixed | `dsa_array_append`, `bool` |
+| `dsa_dynamic_array.h` | heap, doubles from 256 | `dsa_dynamic_array_append`, asserts if realloc fails; caller frees `values` |
+| `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_offer`, `_peek`, `_poll`, `bool` |
 
-**Open questions for Jeremy before code** (Claude's list; nothing decided):
-1. Element type: bytes only, fixed-size elements (size in the struct), or a macro that stamps out a typed ring?
-2. Capacity: power of two, so the index wraps with a mask (cheap on the 8086), or any size?
-3. Storage: caller-supplied buffer (no malloc, suits asm and ISRs) or `dsa_ring_new` / `_free`?
-4. Full and empty: count field, or one slot left empty?
-5. Interrupt use (e.g. a keyboard or mouse ISR producer): does one side need to be safe without CLI?
+**Not done:**
+- `force`, on the ring card's checklist, was not asked for in the session and isn't written. Its meaning (overwrite the oldest when full) is Claude's reading, unconfirmed.
+- The audit reports "has a demo but no ## Gallery in README.md.in".
+- The growable array card still describes the heap version as `dsa_array.h`; it is now `dsa_dynamic_array.h`.
+- Nothing has been run on 86Box or the XT.
+
+**How the collections are written** (Jeremy's style, 30 Dec; copy it for the next one):
+- A collection is any struct with the named fields; the macros work on any such struct, whatever the element type. The header declares a few basic examples.
+- The caller supplies the storage: `static char buf[8]; static dsa_char_ring_t r = {buf, 0, 0, 8};`. `buf` must be static: Open Watcom rejects an automatic array's address in an initialiser under `-za99` (E1054).
+- Macros take the struct, not a pointer (`*p` works), and are expressions returning `bool`. The struct argument is evaluated more than once.
+- Ring: `head` and `tail` run free and are masked on use, so no slot is wasted. `dsa_isr_char_ring_t` has volatile elements and indexes, for one side offering and the other polling without CLI.
+- Comments: fields as a `+` list in the file block, `@note` and `@warn` tags, a `/** */` block above each macro, none on the struct fields.
+- Struct offsets and `#pragma pack` were raised for `dsa_array.h` and Jeremy ruled them not relevant.
 
 **How to work here:**
-- Code follows `claude/retrolib-c-style.md` (signed off 25 Dec): `dsa_` prefix on everything, `if (`, `f()`, `type* p`, no tabs, guards named after the file, `#pragma pack(1)` layouts with offset comments.
-- Build: `cd src && ./cmk.sh && ./bld.sh` → `bin/TEST.exe`. src/ is on the include path: `#include "DSA/dsa_ring.h"`. Header-only parts need no CMake entry; `DSA/*.c` is compiled automatically.
-- Tests: `src/TEST/test_ring.c`, called from `main.c` (the convention in the style guide, section 10). Run headless in DOSBox-X for logic; nothing here is timing-sensitive.
+- Code follows `claude/retrolib-c-style.md` (signed off 25 Dec).
+- Build: `cd src && ./cmk.sh && ./bld.sh` → `bin/TEST.exe`, which runs the three demos. src/ is on the include path. Header-only parts need no CMake entry; `DSA/*.c`, `DEMO/*.c` and `TEST/*.c` are compiled automatically, so a demo committed without its header breaks a fresh clone.
+- Demos are Claude's (`src/DEMO/`). There are no tests in `src/TEST/`; Jeremy asked for demos, not tests.
+- Headless DOSBox-X: Jeremy's config already mounts C: as `~/dosbox`, so mount the scratch folder on another letter (R:), or output lands in `~/dosbox`.
 - Release: `./transfer.sh` when another library first needs DSALIB; consumers then `./vendor.sh DSA`.
-- Check: `claude/retrolib-audit.sh --build` (also in the cspjst root) must print ok for all eight.
-- Edit README.md.in, never README.md (it is generated).
+- Check: `claude/retrolib-audit.sh --build` (also in the cspjst root).
+- Edit README.md.in, never README.md (it is generated by cmk.sh).
 
 ## Audit (24 Dec 2026)
 
