@@ -12,7 +12,7 @@ static void squares() {
     int i = 1;
     while (dsa_array_append(a, i * i)) ++i;
     printf("squares, array of 8:");
-    for (size_t n = 0; n < a.size; ++n) printf(" %d", a.values[n]);
+    dsa_array_for_each(int, n, a) printf(" %d", *n);
     printf(", %d refused\n", i * i);
 }
 
@@ -32,8 +32,8 @@ static void pointers() {
     static void* buf[4];
     dsa_void_ptr_array_t list = {buf, 0, 4};
     for (size_t i = 0; i < 4; ++i) dsa_array_append(list, names[i]);
-    printf("pointers, last to first:");
-    while (list.size) printf(" %s", (char*)list.values[--list.size]);
+    printf("pointers:");
+    dsa_array_for_each(void*, p, list) printf(" %s", (char*)*p);
     printf("\n");
 }
 

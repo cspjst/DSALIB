@@ -5,9 +5,9 @@
 #define DEMO_DYNAMIC_ARRAY_H
 
 /**
- * 1000 squares, printing the capacity each time the array grows
+ * 1000 squares, printing the capacity each time the array grows, then their sum
  * a line of text built a char at a time
- * a list of strings of any length, printed last to first
+ * a list of strings on the heap, freed with the array by dsa_dynamic_array_free_pointees
  */
 void demo_dynamic_array();
 

@@ -7,7 +7,7 @@
 /**
  * squares appended to an array of 8 until one is refused
  * a line of text built a char at a time
- * a list of strings of any length, printed last to first
+ * a list of strings of any length
  */
 void demo_array();
 
