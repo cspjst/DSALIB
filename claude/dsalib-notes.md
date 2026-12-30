@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 30 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed (1659788). Version 0.0.1; no release yet (nothing vendors DSALIB). Both Trello cards (ring buffer, growable array) are in Done, and the board has no other cards: Jeremy picks what is next.
+**State:** three header-only collections, each with a demo, all committed and pushed (1659788). Version 0.0.1; no release yet (nothing vendors DSALIB). Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
 
 | Header | Storage | Interface |
 |---|---|---|
@@ -15,7 +15,6 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 **Not done:**
 - `force`, on the ring card's checklist, was not asked for in the session and isn't written. Its meaning (overwrite the oldest when full) is Claude's reading, unconfirmed.
 - The audit reports "has a demo but no ## Gallery in README.md.in".
-- The growable array card still describes the heap version as `dsa_array.h`; it is now `dsa_dynamic_array.h`.
 - Nothing has been run on 86Box or the XT.
 
 **How the collections are written** (Jeremy's style, 30 Dec; copy it for the next one):
