@@ -45,11 +45,12 @@ file(GLOB DSA_SOURCES
     CONFIGURE_DEPENDS
     DSA/*.c
 )
-# Test harness
+# Test harness and demos
 file(GLOB TEST_SOURCES
     CONFIGURE_DEPENDS
     *.c
     TEST/*.c
+    DEMO/*.c
 )
 
 if(MAKE_LIB)
