@@ -5,7 +5,7 @@
 ██║  ██║╚════██║██╔══██║██║     ██║██╔══██╗
 ██████╔╝███████║██║  ██║███████╗██║██████╔╝
 ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚═════╝
- © Jeremy Simon Thornton 2026 v 0.2.4
+ © Jeremy Simon Thornton 2026 v 0.2.5
 ```
 # DSALIB
 C99/8086 library of data structures and algorithms: fixed layouts for assembly, header-only where possible.
@@ -24,7 +24,7 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 | Storage | caller's buffer, fixed | heap, grows by half when full | caller's buffer, fixed, power of 2 |
 | Start with | `dsa_array_make(buf)` | `{0}` | `dsa_ring_make(buf)` |
 | Add | `dsa_array_push_back`, returns `bool` | `dsa_dynamic_array_push_back`, asserts if realloc fails | `dsa_ring_offer`, returns `bool` |
-| Read and write by index | `dsa_array_get`, asserts; `dsa_array_put`, returns `bool` | `dsa_dynamic_array_get`, asserts; `dsa_dynamic_array_put`, returns `bool` | |
+| Read and write by index | `arr.at[i]`, not checked | `arr.at[i]`, not checked | |
 | Look at the next out | `dsa_array_back` | `dsa_dynamic_array_back` | `dsa_ring_peek` |
 | Take the next out | `dsa_array_pop_back` | `dsa_dynamic_array_pop_back` | `dsa_ring_poll` |
 | Remove by index, order not kept | `dsa_array_remove` | `dsa_dynamic_array_remove` | |
