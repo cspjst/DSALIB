@@ -6,7 +6,9 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 **State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.3 is released (5591407) and vendored by ACTORLIB (046029b), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. The ring buffer and dynamic array cards are in Done.
 
-**Next, perhaps: a hash table.** Jeremy and Claude mused on it on 31 Dec; nothing is decided. The aim, the sketch and two open questions are on the card, in Maybe: https://trello.com/c/edlE5px8.
+**Next: Jeremy picks.** Two cards, neither decided:
+- **Generic algorithms** (Backlog, https://trello.com/c/XscKxhWW): `dsa_shuffle` and `dsa_swap` for both arrays. The draft is on the card, tested in scratch, not in the repo.
+- **Hash table** (Maybe, https://trello.com/c/edlE5px8): musing only. The aim, a sketch and two open questions are on the card.
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
