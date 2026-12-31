@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.0 is released (af665ec) and vendored by ACTORLIB (6c3bf0e), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. The ring buffer and dynamic array cards are in Done.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.0 is released (af665ec) and vendored by ACTORLIB (6c3bf0e), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. **The source is 0.2.1, not yet released:** `free_pointees` became a loop, so its arguments differ from 0.2.0's. The ring buffer and dynamic array cards are in Done.
 
 **Next, perhaps: a hash table.** Jeremy and Claude mused on it on 31 Dec; nothing is decided. The aim, the sketch and two open questions are on the card, in Maybe: https://trello.com/c/edlE5px8.
 
@@ -16,7 +16,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 - Return `bool`, with any value through an `out` pointer: `put`, `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. `get` returns the value and asserts if out of range; the dynamic `push_back` asserts if realloc fails.
 - `remove` moves the last element into the gap, so the order isn't kept, and inside a `for_each` the moved element is skipped.
-- `free_pointees(arr, free_pointee)` calls a function or macro on each element, last to first, then frees the array.
+- `free_pointees(type, it, arr)` is a loop like `for_each`: the statement after it frees one pointee, as `free(*it)`, and the array itself is freed when the loop ends. A `break` skips that and leaks the array.
 
 **Not done:**
 - The audit reports "has a demo but no ## Gallery in README.md.in".

@@ -81,6 +81,7 @@ The arrays could be appended to and nothing else: the caller freed `values` by h
 - **The question (Jeremy):** "is there a way to call and interface function that does nothing by default but can be over ridden for pointers to things?"
 - **The answer (Claude):** two macros. `free` does nothing extra; the second takes the function to call on each element. A function pointer in the struct was the alternative: it would add a field to every array, and `{0}` would need a NULL check. The price of the macro is that the array doesn't remember its function, so whoever frees it must name the right one.
 - **The names:** Claude's `free_each` and `release` became `free_pointees` and `free_pointee`. Jeremy wanted "something with free in it also that relates to its pointee".
+- **Then a loop (31 Dec, 0.2.1):** once `for_each` existed, Jeremy asked that `free_pointees` "use same approach as for each". It takes the same arguments, the caller writes the statement that frees one pointee, and the array is freed as the loop ends. The function parameter, and its name, are gone.
 
 ### 4.3 for_each
 A loop, not a function applied to each element, so that the body can use the caller's locals and `break`. The element type has to be named, as C99 has no `typeof`.
