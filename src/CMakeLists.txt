@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Toolchain (DOS / I86 / wcl) comes from cmk.sh -D flags.
-project(DSALIB VERSION 0.2.2 LANGUAGES C)
+project(DSALIB VERSION 0.2.3 LANGUAGES C)
 
 # Build DSA.lib as well as TEST.exe: cmake -D MAKE_LIB=ON, or flip the default here
 option(MAKE_LIB "Build DSA.lib, and link TEST.exe against it" OFF)

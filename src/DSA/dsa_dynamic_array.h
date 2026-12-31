@@ -22,6 +22,14 @@
 
 #define DSA_DYNAMIC_ARRAY_DEFAULT_CAPACITY  256     // elements allocated on the first append
 
+/**
+ * the next capacity when an array is full: x 1.5
+ * @note better than x 2: the blocks already freed can add up to room for the next, and arrays can get bigger
+ * @warn never grows from a capacity of 1, so keep DSA_DYNAMIC_ARRAY_DEFAULT_CAPACITY at 2 or more
+ * @warn changing either define changes the limits given for dsa_dynamic_array_push_back
+ */
+#define DSA_DYNAMIC_ARRAY_GROW(capacity)    ((capacity) + (capacity) / 2)
+
 // 3 basic examples, declare other element types the same way
 
 typedef struct {
@@ -44,16 +52,16 @@ typedef struct {
 
 /**
  * append val to the end of arr, a struct, @note not a pointer to one
- * capacity starts at DSA_DYNAMIC_ARRAY_DEFAULT_CAPACITY and then doubles
+ * capacity starts at DSA_DYNAMIC_ARRAY_DEFAULT_CAPACITY and then grows by DSA_DYNAMIC_ARRAY_GROW
  * @warn arr is evaluated more than once, so it must have no side effects
  * @note asserts if realloc fails
- * @warn size_t is 16 bits: growing past 32768 bytes wraps the byte count,
- * @note keep an array to at most 32768 chars, 16384 ints or 8192 far pointers
+ * @warn size_t is 16 bits: growing to more than 65535 bytes wraps the byte count,
+ * @note keep an array to at most 49816 chars, 22141 ints or 14761 far pointers
  */
 #define dsa_dynamic_array_push_back(arr, val) do {     \
     if ((arr).size == (arr).capacity) {     \
         if (!(arr).capacity) (arr).capacity = DSA_DYNAMIC_ARRAY_DEFAULT_CAPACITY;    \
-        else (arr).capacity *= 2;           \
+        else (arr).capacity = DSA_DYNAMIC_ARRAY_GROW((arr).capacity);   \
         (arr).values = realloc((arr).values, (arr).capacity * sizeof(*(arr).values));   \
         assert((arr).values);               \
     }                                       \

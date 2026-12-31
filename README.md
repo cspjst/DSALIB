@@ -5,7 +5,7 @@
 ██║  ██║╚════██║██╔══██║██║     ██║██╔══██╗
 ██████╔╝███████║██║  ██║███████╗██║██████╔╝
 ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚═════╝
- © Jeremy Simon Thornton 2026 v 0.2.2
+ © Jeremy Simon Thornton 2026 v 0.2.3
 ```
 # DSALIB
 C99/8086 library of data structures and algorithms: fixed layouts for assembly, header-only where possible.
@@ -21,7 +21,7 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 
 | | `dsa_array.h` | `dsa_dynamic_array.h` | `dsa_ring.h` |
 |---|---|---|---|
-| Storage | caller's buffer, fixed | heap, doubles when full | caller's buffer, fixed, power of 2 |
+| Storage | caller's buffer, fixed | heap, grows by half when full | caller's buffer, fixed, power of 2 |
 | Start with | `DSA_ARRAY(buf)` | `{0}` | `DSA_RING(buf)` |
 | Add | `dsa_array_push_back`, returns `bool` | `dsa_dynamic_array_push_back`, asserts if realloc fails | `dsa_ring_offer`, returns `bool` |
 | Read and write by index | `dsa_array_get`, asserts; `dsa_array_put`, returns `bool` | `dsa_dynamic_array_get`, asserts; `dsa_dynamic_array_put`, returns `bool` | |
