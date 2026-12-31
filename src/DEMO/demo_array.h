@@ -6,7 +6,7 @@
 
 /**
  * squares appended to an array of 8 until one is refused
- * an array of 5 changed by put, remove and pop_back, printed after each
+ * an array of 5 changed by index, remove and pop_back, printed after each
  * a line of text built a char at a time
  * a list of strings of any length
  */

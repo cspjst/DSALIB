@@ -29,8 +29,8 @@ static void changes() {
     for (int i = 1; i <= 5; ++i) dsa_array_push_back(a, i * 10);
     printf("changes:\n");
     show("start", &a);
-    dsa_array_put(a, 0, dsa_array_get(a, 0) + 1);
-    show("put 0, get 0+1", &a);
+    a.at[0] += 1;
+    show("at[0] += 1", &a);
     dsa_array_remove(a, 1);                     // the last element fills the gap
     show("remove 1", &a);
     if (dsa_array_back(a, &last)) printf("  back           %d\n", last);
@@ -47,7 +47,7 @@ static void text() {
         if (c == 'm') dsa_array_push_back(line, '-');
     }
     dsa_array_push_back(line, '\0');
-    printf("text: %s\n", line.values);
+    printf("text: %s\n", line.at);
 }
 
 static void pointers() {

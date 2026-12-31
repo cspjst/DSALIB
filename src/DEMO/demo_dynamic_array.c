@@ -23,7 +23,7 @@ static void squares() {
         }
     }
     dsa_dynamic_array_for_each(int, n, a) sum += *n;
-    printf("  size %u, a[12] = %d, a[99] = %d, sum %ld\n", (unsigned)a.size, dsa_dynamic_array_get(a, 12), dsa_dynamic_array_get(a, 99), sum);
+    printf("  size %u, a[12] = %d, a[99] = %d, sum %ld\n", (unsigned)a.size, a.at[12], a.at[99], sum);
     dsa_dynamic_array_clear(a);
     printf("  clear: size %u, capacity still %u\n", (unsigned)a.size, (unsigned)a.capacity);
     dsa_dynamic_array_free(a);
@@ -36,7 +36,7 @@ static void text() {
         if (c == 'm') dsa_dynamic_array_push_back(line, '-');
     }
     dsa_dynamic_array_push_back(line, '\0');
-    printf("text: %s\n", line.values);
+    printf("text: %s\n", line.at);
     dsa_dynamic_array_free(line);
 }
 
