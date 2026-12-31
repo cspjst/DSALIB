@@ -27,6 +27,7 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 | Read and write by index | `arr.at[i]`, not checked | `arr.at[i]`, not checked | |
 | Look at the next out | `dsa_array_back` | `dsa_dynamic_array_back` | `dsa_ring_peek` |
 | Take the next out | `dsa_array_pop_back` | `dsa_dynamic_array_pop_back` | `dsa_ring_poll` |
+| Find a value | `dsa_array_find`, returns the index, or `size` if none | `dsa_dynamic_array_find`, the same | |
 | Erase by index, order kept | `dsa_array_erase` | `dsa_dynamic_array_erase` | |
 | Erase by index, order not kept | `dsa_array_erase_unordered` | `dsa_dynamic_array_erase_unordered` | |
 | Loop | `dsa_array_for_each` | `dsa_dynamic_array_for_each` | |
