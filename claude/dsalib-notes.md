@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.3 is released (5591407) and vendored by ACTORLIB (046029b), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. The ring buffer and dynamic array cards are in Done.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.4 is released (150edeb) and vendored by ACTORLIB (182778f), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. 0.2.4 renamed the initialisers `DSA_ARRAY` and `DSA_RING` to `dsa_array_make` and `dsa_ring_make`. The ring buffer and dynamic array cards are in Done.
 
 **Next: Jeremy picks.** Two cards, neither decided:
 - **Generic algorithms** (Backlog, https://trello.com/c/XscKxhWW): `dsa_shuffle` and `dsa_swap` for both arrays. The draft is on the card, tested in scratch, not in the repo.
@@ -12,9 +12,9 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
-| `dsa_array.h` | caller's buffer, fixed | `DSA_ARRAY(buf)` | `dsa_array_` `push_back`, `get`, `put`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
+| `dsa_array.h` | caller's buffer, fixed | `dsa_array_make(buf)` | `dsa_array_` `push_back`, `get`, `put`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
 | `dsa_dynamic_array.h` | heap, 256 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same eight, plus `free` |
-| `dsa_ring.h` | caller's buffer, power of 2 | `DSA_RING(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
+| `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_make(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
 
 - Return `bool`, with any value through an `out` pointer: `put`, `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. `get` returns the value and asserts if out of range; the dynamic `push_back` asserts if realloc fails.
 - `remove` moves the last element into the gap, so the order isn't kept, and inside a `for_each` the moved element is skipped.
@@ -26,7 +26,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 **How the collections are written** (Jeremy's style, 30 Dec; copy it for the next one):
 - A collection is any struct with the named fields; the macros work on any such struct, whatever the element type. The header declares a few basic examples.
-- The caller supplies the storage: `static char buf[8]; static dsa_char_ring_t r = DSA_RING(buf);`. `buf` must be static: Open Watcom rejects an automatic array's address in an initialiser under `-za99` (E1054).
+- The caller supplies the storage: `static char buf[8]; static dsa_char_ring_t r = dsa_ring_make(buf);`. `buf` must be static: Open Watcom rejects an automatic array's address in an initialiser under `-za99` (E1054). They are brace initialisers, so they work only in a declaration: a `make` that returned the struct would need a compound literal, which Open Watcom does not support.
 - Macros take the struct, not a pointer (`*p` works), and are expressions where they can be. The struct argument is evaluated more than once.
 - Array names follow C++'s vector (`push_back`, `back`, `pop_back`); the ring's follow Java's queue.
 - Index checks are written `(i) < (arr).size ? ... : false`: the other way round, a constant 0 index gets W136 from Open Watcom, and `transfer.sh` refuses any warning.
