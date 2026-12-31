@@ -31,8 +31,10 @@ static void changes() {
     show("start", &a);
     a.at[0] += 1;
     show("at[0] += 1", &a);
-    dsa_array_remove(a, 1);                     // the last element fills the gap
-    show("remove 1", &a);
+    dsa_array_erase(a, 1);                      // the rest move down: order kept
+    show("erase 1", &a);
+    dsa_array_erase_unordered(a, 0);            // the last element fills the gap
+    show("unordered 0", &a);
     if (dsa_array_back(a, &last)) printf("  back           %d\n", last);
     printf("  pop_back      ");
     while (dsa_array_pop_back(a, &last)) printf(" %d", last);
