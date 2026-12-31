@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.1.0 was released on 30 Dec (216786a) and vendored by ACTORLIB (98cf360), which does not use the collections yet. **The source has moved on since that release, with the version number unchanged:** `append` is now `push_back`, and most of the macros below are new. Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.1.0 was released on 30 Dec (216786a) and vendored by ACTORLIB (98cf360), which does not use the collections yet. **The source is now 0.2.0, not yet released:** `append` is now `push_back`, and most of the macros below are new. Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
@@ -18,7 +18,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 **Not done:**
 - The audit reports "has a demo but no ## Gallery in README.md.in".
-- The release and ACTORLIB's vendored copy are behind the source (above): a version bump, `./transfer.sh` and `./vendor.sh DSA` when Jeremy wants it.
+- The release and ACTORLIB's vendored copy are still 0.1.0: `./transfer.sh` and `./vendor.sh DSA` when Jeremy wants it.
 - Nothing has been run on 86Box or the XT.
 
 **How the collections are written** (Jeremy's style, 30 Dec; copy it for the next one):
