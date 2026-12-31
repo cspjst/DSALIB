@@ -12,13 +12,14 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
-| `dsa_array.h` | caller's buffer, fixed | `dsa_array_make(buf)` | `dsa_array_` `push_back`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
-| `dsa_dynamic_array.h` | heap, 256 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same six, plus `free` |
+| `dsa_array.h` | caller's buffer, fixed | `dsa_array_make(buf)` | `dsa_array_` `push_back`, `back`, `pop_back`, `erase`, `erase_unordered`, `clear`, `for_each` |
+| `dsa_dynamic_array.h` | heap, 64 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same seven, plus `free` |
 | `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_make(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
 
-- Return `bool`, with any value through an `out` pointer: `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. The dynamic `push_back` asserts if realloc fails.
+- Return `bool`, with any value through an `out` pointer: `back`, `pop_back`, `erase`, `erase_unordered`, the ring's three, and the fixed array's `push_back`. The dynamic `push_back` asserts if realloc fails.
 - Both arrays' elements are the field `at`, so callers read and write `arr.at[i]`, unchecked. It was `values` up to 0.2.4, with `get` and `put` macros. The ring's elements are `slots`, also `values` up to 0.2.4: a slot is a place in the buffer, not in the queue, so leave them to the macros.
-- `remove` moves the last element into the gap, so the order isn't kept, and inside a `for_each` the moved element is skipped.
+- **`erase` and `erase_unordered`, from 0.3.0** (Jeremy, 31 Dec), replace `remove`, which was only the unordered one. Named after C++: `erase` keeps the order, as `vector::erase`, moving the rest down with `memmove`, O(n). `erase_unordered` moves the last element into the gap, O(1): the swap and pop, EASTL's `erase_unsorted`. Jeremy chose these names over Rust's `remove` / `swap_remove`, because DSALIB already follows `vector`. Inside a `for_each` either one skips an element, so loop down by index.
+- **The dynamic array's first capacity is 64 from 0.2.6** (Jeremy, 31 Dec), down from 256: an actor composite's first child cost 1 KB of far pointers. 0.2.6 wasn't released on its own; it went out as part of 0.3.0.
 - An array of pointers is freed in two lines: `for_each(void*, p, arr) free(*p);` then `free(arr)`. Jeremy dropped `free_pointees` (31 Dec), which hid the second.
 
 **Not done:**
