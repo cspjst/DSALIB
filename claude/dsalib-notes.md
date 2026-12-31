@@ -4,7 +4,7 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.4 is released (150edeb) and vendored by ACTORLIB (182778f), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. 0.2.4 renamed the initialisers `DSA_ARRAY` and `DSA_RING` to `dsa_array_make` and `dsa_ring_make`. The ring buffer and dynamic array cards are in Done.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.5 is released (c0a306a) and vendored by ACTORLIB (38c3f1f), whose `actor_component_array_t` is declared to suit the dynamic array. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. 0.2.4 renamed the initialisers `DSA_ARRAY` and `DSA_RING` to `dsa_array_make` and `dsa_ring_make`. 0.2.5 renamed the `values` field, to `at` in the arrays and `slots` in the ring, and dropped `get` and `put`. The ring buffer and dynamic array cards are in Done.
 
 **Next: Jeremy picks.** Two cards, neither decided:
 - **Generic algorithms** (Backlog, https://trello.com/c/XscKxhWW): `dsa_shuffle` and `dsa_swap` for both arrays. The draft is on the card, tested in scratch, not in the repo.
@@ -12,11 +12,12 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
-| `dsa_array.h` | caller's buffer, fixed | `dsa_array_make(buf)` | `dsa_array_` `push_back`, `get`, `put`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
-| `dsa_dynamic_array.h` | heap, 256 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same eight, plus `free` |
+| `dsa_array.h` | caller's buffer, fixed | `dsa_array_make(buf)` | `dsa_array_` `push_back`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
+| `dsa_dynamic_array.h` | heap, 256 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same six, plus `free` |
 | `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_make(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
 
-- Return `bool`, with any value through an `out` pointer: `put`, `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. `get` returns the value and asserts if out of range; the dynamic `push_back` asserts if realloc fails.
+- Return `bool`, with any value through an `out` pointer: `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. The dynamic `push_back` asserts if realloc fails.
+- Both arrays' elements are the field `at`, so callers read and write `arr.at[i]`, unchecked. It was `values` up to 0.2.4, with `get` and `put` macros. The ring's elements are `slots`, also `values` up to 0.2.4: a slot is a place in the buffer, not in the queue, so leave them to the macros.
 - `remove` moves the last element into the gap, so the order isn't kept, and inside a `for_each` the moved element is skipped.
 - An array of pointers is freed in two lines: `for_each(void*, p, arr) free(*p);` then `free(arr)`. Jeremy dropped `free_pointees` (31 Dec), which hid the second.
 

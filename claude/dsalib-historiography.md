@@ -99,6 +99,9 @@ Jeremy disliked the bare `capacity *= 2` and had it defined out, "with a note th
 ### 4.6 make, as an initialiser
 Jeremy had `DSA_ARRAY(buf)` renamed `dsa_array_make`, as more familiar from C++, and `DSA_RING` to match (0.2.4). They then looked at making it a function. A `make` that returns the struct needs a C99 compound literal, which Open Watcom rejects; one that fills in a declared array works, but only once called. Jeremy kept the initialiser: one line, static, and ready before `main`.
 
-**What it adds up to:** the two arrays share one interface, named after C++'s vector, and differ only in who owns the storage. The pattern from chapter 3 bent once: `get` returns the value itself, and asserts instead of returning false.
+### 4.7 at and slots
+Jeremy renamed the arrays' `values` field to `at`, because "things.at[3] reads better", and then dropped `get` and `put`: indexing the field says the same in plain C. The price is `get`'s assert, on a machine with no memory protection; the header warns that `at[i]`, unlike C++'s `at()`, isn't checked. The ring didn't take `at`, since `ring.at[3]` would look like the fourth in the queue and is only a place in the buffer. Jeremy named its field `slots`, which says so.
+
+**What it adds up to:** the two arrays share one interface, named after C++'s vector, and differ only in who owns the storage. Where plain C already says something clearly, the macro for it went: `free_pointees`, then `get` and `put`.
 
 **Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-DSALIB/` (30–31 Dec 2026); DSALIB 10d034a, 5b4de60, efda61f, ae4f5b4.
