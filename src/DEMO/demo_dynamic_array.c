@@ -16,24 +16,26 @@ static void squares() {
     long sum = 0;
     printf("%u squares:\n", DEMO_SQUARES);
     for (unsigned i = 0; i < DEMO_SQUARES; ++i) {
-        dsa_dynamic_array_append(a, (int)((i % 100) * (i % 100)));      // % 100 keeps the square in an int
+        dsa_dynamic_array_push_back(a, (int)((i % 100) * (i % 100)));      // % 100 keeps the square in an int
         if (a.capacity != capacity) {
             capacity = a.capacity;
             printf("  append %4u: capacity now %u\n", i + 1, (unsigned)capacity);
         }
     }
     dsa_dynamic_array_for_each(int, n, a) sum += *n;
-    printf("  size %u, a[12] = %d, a[99] = %d, sum %ld\n", (unsigned)a.size, a.values[12], a.values[99], sum);
+    printf("  size %u, a[12] = %d, a[99] = %d, sum %ld\n", (unsigned)a.size, dsa_dynamic_array_get(a, 12), dsa_dynamic_array_get(a, 99), sum);
+    dsa_dynamic_array_clear(a);
+    printf("  clear: size %u, capacity still %u\n", (unsigned)a.size, (unsigned)a.capacity);
     dsa_dynamic_array_free(a);
 }
 
 static void text() {
     dsa_dynamic_char_array_t line = {0};
     for (char c = 'a'; c <= 'z'; ++c) {
-        dsa_dynamic_array_append(line, c);
-        if (c == 'm') dsa_dynamic_array_append(line, '-');
+        dsa_dynamic_array_push_back(line, c);
+        if (c == 'm') dsa_dynamic_array_push_back(line, '-');
     }
-    dsa_dynamic_array_append(line, '\0');
+    dsa_dynamic_array_push_back(line, '\0');
     printf("text: %s\n", line.values);
     dsa_dynamic_array_free(line);
 }
@@ -52,7 +54,7 @@ static void pointers() {
         char* name = malloc(strlen(names[i]) + 1);
         if (!name) break;
         strcpy(name, names[i]);
-        dsa_dynamic_array_append(list, name);
+        dsa_dynamic_array_push_back(list, name);
     }
     printf("pointers:");
     dsa_dynamic_array_for_each(void*, p, list) printf(" %s", (char*)*p);

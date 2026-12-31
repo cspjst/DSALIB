@@ -8,30 +8,53 @@
 
 static void squares() {
     static int buf[8];
-    dsa_int_array_t a = {buf, 0, 8};
+    dsa_int_array_t a = DSA_ARRAY(buf);
     int i = 1;
-    while (dsa_array_append(a, i * i)) ++i;
+    while (dsa_array_push_back(a, i * i)) ++i;
     printf("squares, array of 8:");
     dsa_array_for_each(int, n, a) printf(" %d", *n);
     printf(", %d refused\n", i * i);
 }
 
+static void show(const char* what, dsa_int_array_t* a) {
+    printf("  %-14s", what);
+    dsa_array_for_each(int, n, *a) printf(" %d", *n);
+    printf("\n");
+}
+
+static void changes() {
+    static int buf[8];
+    dsa_int_array_t a = DSA_ARRAY(buf);
+    int last;
+    for (int i = 1; i <= 5; ++i) dsa_array_push_back(a, i * 10);
+    printf("changes:\n");
+    show("start", &a);
+    dsa_array_put(a, 0, dsa_array_get(a, 0) + 1);
+    show("put 0, get 0+1", &a);
+    dsa_array_remove(a, 1);                     // the last element fills the gap
+    show("remove 1", &a);
+    if (dsa_array_back(a, &last)) printf("  back           %d\n", last);
+    printf("  pop_back      ");
+    while (dsa_array_pop_back(a, &last)) printf(" %d", last);
+    printf(", empty\n");
+}
+
 static void text() {
     static char buf[32];
-    dsa_char_array_t line = {buf, 0, 32};
+    dsa_char_array_t line = DSA_ARRAY(buf);
     for (char c = 'a'; c <= 'z'; ++c) {
-        dsa_array_append(line, c);
-        if (c == 'm') dsa_array_append(line, '-');
+        dsa_array_push_back(line, c);
+        if (c == 'm') dsa_array_push_back(line, '-');
     }
-    dsa_array_append(line, '\0');
+    dsa_array_push_back(line, '\0');
     printf("text: %s\n", line.values);
 }
 
 static void pointers() {
     static char* names[] = { "CGALIB", "DOSLIB", "MOUSELIB", "DSALIB" };
     static void* buf[4];
-    dsa_void_ptr_array_t list = {buf, 0, 4};
-    for (size_t i = 0; i < 4; ++i) dsa_array_append(list, names[i]);
+    dsa_void_ptr_array_t list = DSA_ARRAY(buf);
+    for (size_t i = 0; i < 4; ++i) dsa_array_push_back(list, names[i]);
     printf("pointers:");
     dsa_array_for_each(void*, p, list) printf(" %s", (char*)*p);
     printf("\n");
@@ -40,6 +63,7 @@ static void pointers() {
 void demo_array() {
     printf("\n--- dsa_array ---\n");
     squares();
+    changes();
     text();
     pointers();
 }
