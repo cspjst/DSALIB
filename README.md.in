@@ -30,7 +30,7 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 | Remove by index, order not kept | `dsa_array_remove` | `dsa_dynamic_array_remove` | |
 | Loop | `dsa_array_for_each` | `dsa_dynamic_array_for_each` | |
 | Empty | `dsa_array_clear` | `dsa_dynamic_array_clear` | |
-| Free | nothing to free | `dsa_dynamic_array_free`, or `dsa_dynamic_array_free_pointees` to free what the elements point to as well | nothing to free |
+| Free | nothing to free | `dsa_dynamic_array_free`; first free what the elements point to, with `dsa_dynamic_array_for_each` | nothing to free |
 | Types | `dsa_char_array_t` and so on | `dsa_dynamic_char_array_t` and so on | `dsa_char_ring_t`, and `dsa_isr_char_ring_t` to share with an interrupt handler |
 
 ## Dependencies

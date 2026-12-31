@@ -8,10 +8,10 @@
  *  + values
  *  + size
  *  + capacity
- * dsa_dynamic_array_push_back, _get, _put, _back, _pop_back, _remove, _clear, _for_each, _free and _free_pointees
+ * dsa_dynamic_array_push_back, _get, _put, _back, _pop_back, _remove, _clear, _for_each and _free
  * work on any such struct, whatever the element type
  * @note start an array zeroed, = {0}: realloc of NULL allocates the first block
- * @warn the caller frees the array when done, with dsa_dynamic_array_free or _free_pointees
+ * @warn the caller frees the array when done, with dsa_dynamic_array_free
  */
 #ifndef DSA_DYNAMIC_ARRAY_H
 #define DSA_DYNAMIC_ARRAY_H
@@ -65,7 +65,9 @@ typedef struct {
  * leaves arr zeroed, as {0}, so it can be appended to again
  * @note safe on an array never appended to, or already freed
  * @warn arr is evaluated more than once, so it must have no side effects
- * @warn an array of pointers: frees the array, not what its elements point to, see dsa_dynamic_array_free_pointees
+ * @warn an array of pointers: frees the array, not what its elements point to, so free those first:
+ *  dsa_dynamic_array_for_each(void*, p, arr) free(*p);
+ *  dsa_dynamic_array_free(arr);
  */
 #define dsa_dynamic_array_free(arr) do {    \
     free((arr).values);                     \
@@ -82,18 +84,6 @@ typedef struct {
  */
 #define dsa_dynamic_array_for_each(type, it, arr) \
     for (type* it = (arr).values; it != (arr).values + (arr).size; ++it)
-
-/**
- * loop over arr as dsa_dynamic_array_for_each, then free arr itself when the loop ends
- * the statement or block that follows frees what one element points to: free(*it), or your own thing_free(*it)
- * leaves arr zeroed, as dsa_dynamic_array_free
- * @warn arr is evaluated more than once, so it must have no side effects
- * @warn don't break out of the loop: arr would not be freed
- * @warn every element must be safe to free, and in the array only once
- */
-#define dsa_dynamic_array_free_pointees(type, it, arr) \
-    for (type* it = (arr).values; it != (arr).values + (arr).size || \
-        (free((arr).values), (arr).values = NULL, (arr).size = (arr).capacity = 0, false); ++it)
 
 /**
  * the value of element i of arr, a struct, @note not a pointer to one
