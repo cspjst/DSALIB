@@ -74,20 +74,6 @@ typedef struct {
 } while (0)
 
 /**
- * call free_pointee on each element of arr, last to first, then free arr, a struct, @note not a pointer to one
- * free_pointee is any function or macro that takes one element: free, or your own thing_free
- * @warn arr is evaluated more than once, so it must have no side effects
- * @warn every element must be safe to free, and in the array only once
- */
-#define dsa_dynamic_array_free_pointees(arr, free_pointee) do { \
-    while ((arr).size) {                                        \
-        --(arr).size;                                           \
-        free_pointee((arr).values[(arr).size]);                 \
-    }                                                           \
-    dsa_dynamic_array_free(arr);                                \
-} while (0)
-
-/**
  * loop over arr, a struct, @note not a pointer to one, first to last
  * it is declared as a type*, pointing at each element in turn: read or change it as *it
  * followed by a statement or block, as for; break and continue work as usual
@@ -96,6 +82,18 @@ typedef struct {
  */
 #define dsa_dynamic_array_for_each(type, it, arr) \
     for (type* it = (arr).values; it != (arr).values + (arr).size; ++it)
+
+/**
+ * loop over arr as dsa_dynamic_array_for_each, then free arr itself when the loop ends
+ * the statement or block that follows frees what one element points to: free(*it), or your own thing_free(*it)
+ * leaves arr zeroed, as dsa_dynamic_array_free
+ * @warn arr is evaluated more than once, so it must have no side effects
+ * @warn don't break out of the loop: arr would not be freed
+ * @warn every element must be safe to free, and in the array only once
+ */
+#define dsa_dynamic_array_free_pointees(type, it, arr) \
+    for (type* it = (arr).values; it != (arr).values + (arr).size || \
+        (free((arr).values), (arr).values = NULL, (arr).size = (arr).capacity = 0, false); ++it)
 
 /**
  * the value of element i of arr, a struct, @note not a pointer to one

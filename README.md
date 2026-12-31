@@ -5,7 +5,7 @@
 ██║  ██║╚════██║██╔══██║██║     ██║██╔══██╗
 ██████╔╝███████║██║  ██║███████╗██║██████╔╝
 ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚═════╝
- © Jeremy Simon Thornton 2026 v 0.2.0
+ © Jeremy Simon Thornton 2026 v 0.2.1
 ```
 # DSALIB
 C99/8086 library of data structures and algorithms: fixed layouts for assembly, header-only where possible.
