@@ -69,3 +69,28 @@ Seeing the ring's static storage in the demo, Jeremy preferred it: "i prefer how
 **What it adds up to:** DSALIB has a pattern for its collections: any struct with the right fields, storage from the caller, and expression macros returning `bool`. The heap is the named exception, "dynamic".
 
 **Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-DSALIB/` (30 Dec 2026); DSALIB 858fbdf, c13278e, 841819a, caf3376, 7feb7fc, 7074b1b, 1659788; Trello cards https://trello.com/c/3u9F20M8 and https://trello.com/c/RuP51SPW.
+
+---
+
+## 4. The arrays filled out (30–31 Dec 2026)
+
+### 4.1 The problem as it appeared
+The arrays could be appended to and nothing else: the caller freed `values` by hand, and looped and popped through the fields. After the 0.1.0 release Jeremy asked for a free for the dynamic array, and the rest followed from it.
+
+### 4.2 Freeing what the elements point to
+- **The question (Jeremy):** "is there a way to call and interface function that does nothing by default but can be over ridden for pointers to things?"
+- **The answer (Claude):** two macros. `free` does nothing extra; the second takes the function to call on each element. A function pointer in the struct was the alternative: it would add a field to every array, and `{0}` would need a NULL check. The price of the macro is that the array doesn't remember its function, so whoever frees it must name the right one.
+- **The names:** Claude's `free_each` and `release` became `free_pointees` and `free_pointee`. Jeremy wanted "something with free in it also that relates to its pointee".
+
+### 4.3 for_each
+A loop, not a function applied to each element, so that the body can use the caller's locals and `break`. The element type has to be named, as C99 has no `typeof`.
+
+### 4.4 The rest of the interface
+- **Claude suggested four, Jeremy took all:** taking the last element, remove, clear, and initialisers that read the capacity from the buffer, so it isn't typed twice.
+- **remove** fills the gap with the last element: quick, but the order is lost. It was suggested with ACTORLIB's live actors in mind.
+- **C++'s names (Jeremy):** `pop` became `back` and `pop_back`, one looking and one taking, and then `append` became `push_back`.
+- **get and put (Jeremy)** replaced a short-lived `at` that copied to an `out` pointer: `get` "returns value or asserts", so it can sit in an expression, and `put` returns `bool`.
+
+**What it adds up to:** the two arrays share one interface, named after C++'s vector, and differ only in who owns the storage. The pattern from chapter 3 bent once: `get` returns the value itself, and asserts instead of returning false.
+
+**Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-DSALIB/` (30–31 Dec 2026); DSALIB 10d034a, 5b4de60, efda61f, ae4f5b4.

@@ -2,24 +2,31 @@
 
 Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/claude-agreement.md` first.
 
-## Start here (handover, 30 Dec 2026)
+## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.1.0, released (216786a) and vendored by ACTORLIB (98cf360), which does not use the collections yet. Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.1.0 was released on 30 Dec (216786a) and vendored by ACTORLIB (98cf360), which does not use the collections yet. **The source has moved on since that release, with the version number unchanged:** `append` is now `push_back`, and most of the macros below are new. Both Trello cards (ring buffer, dynamic array) are in Done, and the board has no other cards: Jeremy picks what is next.
 
-| Header | Storage | Interface |
-|---|---|---|
-| `dsa_array.h` | caller's buffer, fixed | `dsa_array_append`, `bool` |
-| `dsa_dynamic_array.h` | heap, doubles from 256 | `dsa_dynamic_array_append`, asserts if realloc fails; caller frees `values` |
-| `dsa_ring.h` | caller's buffer, power of 2 | `dsa_ring_offer`, `_peek`, `_poll`, `bool` |
+| Header | Storage | Start with | Macros |
+|---|---|---|---|
+| `dsa_array.h` | caller's buffer, fixed | `DSA_ARRAY(buf)` | `dsa_array_` `push_back`, `get`, `put`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
+| `dsa_dynamic_array.h` | heap, doubles from 256 | `{0}` | `dsa_dynamic_array_` and the same eight, plus `free` and `free_pointees` |
+| `dsa_ring.h` | caller's buffer, power of 2 | `DSA_RING(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
+
+- Return `bool`, with any value through an `out` pointer: `put`, `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. `get` returns the value and asserts if out of range; the dynamic `push_back` asserts if realloc fails.
+- `remove` moves the last element into the gap, so the order isn't kept, and inside a `for_each` the moved element is skipped.
+- `free_pointees(arr, free_pointee)` calls a function or macro on each element, last to first, then frees the array.
 
 **Not done:**
 - The audit reports "has a demo but no ## Gallery in README.md.in".
+- The release and ACTORLIB's vendored copy are behind the source (above): a version bump, `./transfer.sh` and `./vendor.sh DSA` when Jeremy wants it.
 - Nothing has been run on 86Box or the XT.
 
 **How the collections are written** (Jeremy's style, 30 Dec; copy it for the next one):
 - A collection is any struct with the named fields; the macros work on any such struct, whatever the element type. The header declares a few basic examples.
-- The caller supplies the storage: `static char buf[8]; static dsa_char_ring_t r = {buf, 0, 0, 8};`. `buf` must be static: Open Watcom rejects an automatic array's address in an initialiser under `-za99` (E1054).
-- Macros take the struct, not a pointer (`*p` works), and are expressions returning `bool`. The struct argument is evaluated more than once.
+- The caller supplies the storage: `static char buf[8]; static dsa_char_ring_t r = DSA_RING(buf);`. `buf` must be static: Open Watcom rejects an automatic array's address in an initialiser under `-za99` (E1054).
+- Macros take the struct, not a pointer (`*p` works), and are expressions where they can be. The struct argument is evaluated more than once.
+- Array names follow C++'s vector (`push_back`, `back`, `pop_back`); the ring's follow Java's queue.
+- Index checks are written `(i) < (arr).size ? ... : false`: the other way round, a constant 0 index gets W136 from Open Watcom, and `transfer.sh` refuses any warning.
 - Ring: `head` and `tail` run free and are masked on use, so no slot is wasted. `dsa_isr_char_ring_t` has volatile elements and indexes, for one side offering and the other polling without CLI.
 - Comments: fields as a `+` list in the file block, `@note` and `@warn` tags, a `/** */` block above each macro, none on the struct fields.
 - `force`, from the ring card's checklist, is deprecated (Jeremy, 30 Dec): the ring is offer, peek and poll.
