@@ -4,14 +4,14 @@ Owner: Jeremy; Claude keeps it current at the end of each session. Read `claude/
 
 ## Start here (handover, 31 Dec 2026)
 
-**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.0 is released (af665ec) and vendored by ACTORLIB (6c3bf0e), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. **The source is 0.2.2, not yet released:** 0.2.0's `free_pointees` is dropped. The ring buffer and dynamic array cards are in Done.
+**State:** three header-only collections, each with a demo, all committed and pushed. Version 0.2.3 is released (5591407) and vendored by ACTORLIB (046029b), which does not use the collections yet. 0.2.0 renamed 0.1.0's `append` to `push_back`. 0.2.2 dropped 0.2.0's `free_pointees`, and since 0.2.3 the dynamic array grows by `DSA_DYNAMIC_ARRAY_GROW`, x 1.5 where it was x 2. The ring buffer and dynamic array cards are in Done.
 
 **Next, perhaps: a hash table.** Jeremy and Claude mused on it on 31 Dec; nothing is decided. The aim, the sketch and two open questions are on the card, in Maybe: https://trello.com/c/edlE5px8.
 
 | Header | Storage | Start with | Macros |
 |---|---|---|---|
 | `dsa_array.h` | caller's buffer, fixed | `DSA_ARRAY(buf)` | `dsa_array_` `push_back`, `get`, `put`, `back`, `pop_back`, `remove`, `clear`, `for_each` |
-| `dsa_dynamic_array.h` | heap, doubles from 256 | `{0}` | `dsa_dynamic_array_` and the same eight, plus `free` |
+| `dsa_dynamic_array.h` | heap, 256 then x 1.5 | `{0}` | `dsa_dynamic_array_` and the same eight, plus `free` |
 | `dsa_ring.h` | caller's buffer, power of 2 | `DSA_RING(buf)` | `dsa_ring_` `offer`, `peek`, `poll` |
 
 - Return `bool`, with any value through an `out` pointer: `put`, `back`, `pop_back`, `remove`, the ring's three, and the fixed array's `push_back`. `get` returns the value and asserts if out of range; the dynamic `push_back` asserts if realloc fails.

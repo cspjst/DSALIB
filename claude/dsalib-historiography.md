@@ -93,6 +93,9 @@ A loop, not a function applied to each element, so that the body can use the cal
 - **C++'s names (Jeremy):** `pop` became `back` and `pop_back`, one looking and one taking, and then `append` became `push_back`.
 - **get and put (Jeremy)** replaced a short-lived `at` that copied to an `out` pointer: `get` "returns value or asserts", so it can sit in an expression, and `put` returns `bool`.
 
+### 4.5 Growing by 1.5
+Jeremy disliked the bare `capacity *= 2` and had it defined out, "with a note that optimally its 1,5"; then made 1.5 the default (0.2.3). It is a macro, `DSA_DYNAMIC_ARRAY_GROW`, so that 1.5 can be written in integers. On a 16-bit `size_t` it also raises the most an array can hold before the byte count wraps: 49816 chars from 32768, 22141 ints from 16384, 14761 far pointers from 8192, each filled in DOSBox-X.
+
 **What it adds up to:** the two arrays share one interface, named after C++'s vector, and differ only in who owns the storage. The pattern from chapter 3 bent once: `get` returns the value itself, and asserts instead of returning false.
 
 **Sources:** Claude Code session in `~/.claude/projects/-Users-jeremythornton-dosbox-cspjst-DSALIB/` (30–31 Dec 2026); DSALIB 10d034a, 5b4de60, efda61f, ae4f5b4.
