@@ -58,8 +58,8 @@ static void pointers() {
     }
     printf("pointers:");
     dsa_dynamic_array_for_each(void*, p, list) printf(" %s", (char*)*p);
-    printf("\n  freed, last to first:");
-    dsa_dynamic_array_free_pointees(list, free_name);
+    printf("\n  freed:");
+    dsa_dynamic_array_free_pointees(void*, p, list) free_name(*p);
     printf(", size now %u\n", (unsigned)list.size);
 }
 
