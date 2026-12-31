@@ -22,9 +22,14 @@ Part of RETROLIB: C99 and 8086 assembly for the 16-bit IBM PC, XT, AT and clones
 | | `dsa_array.h` | `dsa_dynamic_array.h` | `dsa_ring.h` |
 |---|---|---|---|
 | Storage | caller's buffer, fixed | heap, doubles when full | caller's buffer, fixed, power of 2 |
-| Start with | `{buf, 0, 16}` | `{0}` | `{buf, 0, 0, 16}` |
-| Append | `dsa_array_append`, returns `bool` | `dsa_dynamic_array_append`, asserts if realloc fails | `dsa_ring_offer`, returns `bool`; read with `dsa_ring_peek` and `dsa_ring_poll` |
+| Start with | `DSA_ARRAY(buf)` | `{0}` | `DSA_RING(buf)` |
+| Add | `dsa_array_push_back`, returns `bool` | `dsa_dynamic_array_push_back`, asserts if realloc fails | `dsa_ring_offer`, returns `bool` |
+| Read and write by index | `dsa_array_get`, asserts; `dsa_array_put`, returns `bool` | `dsa_dynamic_array_get`, asserts; `dsa_dynamic_array_put`, returns `bool` | |
+| Look at the next out | `dsa_array_back` | `dsa_dynamic_array_back` | `dsa_ring_peek` |
+| Take the next out | `dsa_array_pop_back` | `dsa_dynamic_array_pop_back` | `dsa_ring_poll` |
+| Remove by index, order not kept | `dsa_array_remove` | `dsa_dynamic_array_remove` | |
 | Loop | `dsa_array_for_each` | `dsa_dynamic_array_for_each` | |
+| Empty | `dsa_array_clear` | `dsa_dynamic_array_clear` | |
 | Free | nothing to free | `dsa_dynamic_array_free`, or `dsa_dynamic_array_free_pointees` to free what the elements point to as well | nothing to free |
 | Types | `dsa_char_array_t` and so on | `dsa_dynamic_char_array_t` and so on | `dsa_char_ring_t`, and `dsa_isr_char_ring_t` to share with an interrupt handler |
 
