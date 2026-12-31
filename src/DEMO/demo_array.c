@@ -8,7 +8,7 @@
 
 static void squares() {
     static int buf[8];
-    dsa_int_array_t a = DSA_ARRAY(buf);
+    dsa_int_array_t a = dsa_array_make(buf);
     int i = 1;
     while (dsa_array_push_back(a, i * i)) ++i;
     printf("squares, array of 8:");
@@ -24,7 +24,7 @@ static void show(const char* what, dsa_int_array_t* a) {
 
 static void changes() {
     static int buf[8];
-    dsa_int_array_t a = DSA_ARRAY(buf);
+    dsa_int_array_t a = dsa_array_make(buf);
     int last;
     for (int i = 1; i <= 5; ++i) dsa_array_push_back(a, i * 10);
     printf("changes:\n");
@@ -41,7 +41,7 @@ static void changes() {
 
 static void text() {
     static char buf[32];
-    dsa_char_array_t line = DSA_ARRAY(buf);
+    dsa_char_array_t line = dsa_array_make(buf);
     for (char c = 'a'; c <= 'z'; ++c) {
         dsa_array_push_back(line, c);
         if (c == 'm') dsa_array_push_back(line, '-');
@@ -53,7 +53,7 @@ static void text() {
 static void pointers() {
     static char* names[] = { "CGALIB", "DOSLIB", "MOUSELIB", "DSALIB" };
     static void* buf[4];
-    dsa_void_ptr_array_t list = DSA_ARRAY(buf);
+    dsa_void_ptr_array_t list = dsa_array_make(buf);
     for (size_t i = 0; i < 4; ++i) dsa_array_push_back(list, names[i]);
     printf("pointers:");
     dsa_array_for_each(void*, p, list) printf(" %s", (char*)*p);

@@ -13,7 +13,7 @@
 #define DEMO_LOST       3       // stall until this many are refused
 
 static char tick_buf[8];
-static dsa_isr_char_ring_t ticks = DSA_RING(tick_buf);
+static dsa_isr_char_ring_t ticks = dsa_ring_make(tick_buf);
 static volatile unsigned lost;
 static char letter;
 static void (__interrupt __far* old_tick)();
@@ -27,7 +27,7 @@ static void __interrupt __far on_tick() {
 
 static void plain() {
     static char buf[4];
-    dsa_char_ring_t ring = DSA_RING(buf);
+    dsa_char_ring_t ring = dsa_ring_make(buf);
     char c;
     printf("ring of 4:\n");
     for (const char* p = "HELLO"; *p; ++p)
