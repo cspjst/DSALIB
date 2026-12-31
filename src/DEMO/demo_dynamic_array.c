@@ -46,7 +46,7 @@ static void free_name(char* name) {
     free(name);
 }
 
-// each element is a string of its own on the heap, so the pointees are freed with the array
+// each element is a string of its own on the heap, so the pointees are freed first, then the array
 static void pointers() {
     static char* names[] = { "CGALIB", "DOSLIB", "MOUSELIB", "DSALIB" };
     dsa_dynamic_void_ptr_array_t list = {0};
@@ -59,7 +59,8 @@ static void pointers() {
     printf("pointers:");
     dsa_dynamic_array_for_each(void*, p, list) printf(" %s", (char*)*p);
     printf("\n  freed:");
-    dsa_dynamic_array_free_pointees(void*, p, list) free_name(*p);
+    dsa_dynamic_array_for_each(void*, p, list) free_name(*p);
+    dsa_dynamic_array_free(list);
     printf(", size now %u\n", (unsigned)list.size);
 }
 
