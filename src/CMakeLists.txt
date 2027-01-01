@@ -29,7 +29,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR})
 
 # Versioning: written into the source tree, so a vendored copy of DSA/ carries it
 configure_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/../README.md.in
+    ${CMAKE_CURRENT_SOURCE_DIR}/README.md.in
     ${CMAKE_CURRENT_SOURCE_DIR}/../README.md
     @ONLY
 )
